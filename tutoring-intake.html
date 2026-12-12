@@ -250,25 +250,28 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="notebook.css">
+  <script src="notebook-nav.js" defer></script>
 </head>
-<body>
-  <nav class="navbar" id="navbar">
-    <a href="index.html" class="nav-logo">Dr. Maurice</a>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="education-experience.html">Education & Experience</a></li>
-      <li><a href="research.html">Research</a></li>
-      <li><a href="projects.html">Projects</a></li>
-      <li><a href="teaching-service.html">Teaching & Service</a></li>
-      <li><a href="credentials.html">Talks, Honors & Skills</a></li>
-      <li><a href="personal-contact.html">Hobbies</a></li>
-      <li><a href="tutoring.html">Tutoring</a></li>
-      <li><a href="contact-me.html">Contact Me</a></li>
-    </ul>
-    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+<body class="notebook">
+  <a class="notebook-skip" href="#main">Skip to content</a>
+<header class="notebook-header" id="navbar">
+  <nav class="notebook-nav" aria-label="Main navigation">
+    <a class="notebook-brand" href="index.html"><span aria-hidden="true">EM</span> Dr. Maurice</a>
+    <details class="notebook-mobile">
+      <summary>Menu <span aria-hidden="true">+</span></summary>
+      <div><a href="index.html">Home</a><a href="teaching-service.html">Teaching &amp; Service</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="education-experience.html">Education &amp; Experience</a><a href="credentials.html">Talks, Honors &amp; Skills</a><a href="personal-contact.html">Hobbies</a><a href="agent-team.html">Agent Team</a><a href="tutoring.html">Tutoring</a><a href="tutoring-intake.html">Free Consultation</a><a href="contact-me.html">Contact</a></div>
+    </details>
+    <div class="notebook-desktop">
+      <a href="teaching-service.html">Teaching</a><a href="research.html">Research</a><a href="projects.html">Projects</a>
+      <details><summary>About <span aria-hidden="true">+</span></summary><div><a href="education-experience.html">Education &amp; Experience</a><a href="credentials.html">Talks, Honors &amp; Skills</a><a href="personal-contact.html">Hobbies</a><a href="agent-team.html">Agent Team</a><a href="contact-me.html">Contact</a></div></details>
+      <a class="nav-tutoring" href="tutoring.html">Tutoring <span aria-hidden="true">↗</span></a>
+    </div>
   </nav>
+</header>
 
-  <main class="subpage-main">
+
+  <main id="main" class="subpage-main">
     <section class="section-pad hobbies-effect-host" id="tutoring-intake-page">
       <div class="section-container form-shell">
         <div class="section-header reveal" style="text-align: center; padding-top: 2rem;">

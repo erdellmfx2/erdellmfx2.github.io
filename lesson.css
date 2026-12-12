@@ -1,0 +1,78 @@
+/* A self-contained teaching spread. No wheel, touch, or keyboard traps. */
+#lesson.emlesson {
+  --pine:#1b5633; --berry:#782f40; --orange:#bb4600; --gold:#ceb888;
+  position:relative; width:100%; max-width:none; padding:0; margin:0; isolation:isolate;
+  overflow:visible; color:#183626; background:#fff9eb; border-block:1px solid #e4d9c1;
+  scroll-margin-top:76px; font-family:inherit; line-height:1.5;
+}
+#lesson.emlesson::after,#lesson.emlesson::before {display:none}
+#lesson .emlesson-pin {display:grid; align-items:center; padding:clamp(42px,6vw,96px) 0}
+#lesson .emlesson-sheet {
+  display:grid; width:min(88%,1200px); margin:auto; grid-template-columns:46fr 54fr;
+  grid-template-areas:"chapter picture" "copy picture" "nav picture"; align-items:center; column-gap:2%;
+}
+#lesson .emlesson-chapter {grid-area:chapter; display:flex; gap:11px; align-items:center; color:var(--pine); font:700 12px/1.3 system-ui,sans-serif; letter-spacing:.14em; text-transform:uppercase; align-self:end}
+#lesson .emlesson-chapter svg {color:var(--orange)}
+#lesson .emlesson-copy {grid-area:copy}
+#lesson h2 {font:500 clamp(46px,5vw,76px)/1.02 Georgia,"Times New Roman",serif; letter-spacing:-.049em; color:#163822; text-align:left; margin:.34em 0 .45em; text-wrap:balance; max-width:13ch}
+#lesson h2 em {position:relative; color:var(--berry); font-family:inherit; font-weight:inherit}
+#lesson h2 em::after {content:""; position:absolute; left:-7%; right:-23%; bottom:3%; height:6%; border-radius:100%; background:#ed782c; transform:rotate(-8deg)}
+#lesson .emlesson-equation {margin:0 0 .58em; font:italic 500 clamp(25px,2.85vw,40px)/1.25 Georgia,"Times New Roman",serif; letter-spacing:-.035em; color:var(--pine); word-spacing:.015em; white-space:nowrap}
+#lesson .emlesson-equation b {color:var(--berry); font-weight:inherit}
+#lesson .emlesson-equation span {display:none}
+#lesson .emlesson-equation span:last-child {display:block}
+#lesson .emlesson-steps {color:#374f40; font-size:clamp(16px,1.3vw,19px); line-height:1.55; padding:0 0 0 1.1em; margin:0; max-width:42ch; text-align:left}
+#lesson .emlesson-steps li {padding:0; margin:0 0 12px}
+#lesson.is-live .emlesson-steps {display:grid; list-style:none; padding:0}
+#lesson.is-live .emlesson-steps li {grid-area:1/1; visibility:hidden; margin:0}
+#lesson.is-live .emlesson-steps li.is-current {visibility:visible}
+#lesson.is-live .emlesson-equation span {display:none}
+#lesson.is-live .emlesson-equation span.is-current {display:block}
+#lesson .emlesson-picture {grid-area:picture; margin:0; width:100%; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:center}
+#lesson .emlesson-picture figcaption {font:400 12px/1.45 system-ui,sans-serif; letter-spacing:0; color:#586650; text-align:center; margin:0; padding:0 8px}
+#lesson .emlesson-art {display:block; width:100%; max-width:650px; height:auto; overflow:visible; user-select:none; pointer-events:none}
+#lesson .emlesson-art text {font-family:Georgia,"Times New Roman",serif; font-style:italic; dominant-baseline:central; text-anchor:middle; fill:#203827}
+#lesson .emlesson-art .emlesson-big {fill:#fff9ea; font-size:62px}
+#lesson .emlesson-art .emlesson-strip {fill:#492611; font-size:33px}
+#lesson .emlesson-art .emlesson-nine {fill:#fff9ea; font-size:40px; font-weight:700; paint-order:stroke; stroke:#782f40; stroke-width:4px}
+#lesson .emlesson-art .emlesson-reverse {fill:var(--berry); stroke:none}
+#lesson .emlesson-art .emlesson-dim path {fill:none; stroke:#34523c; stroke-width:1.5; stroke-linecap:round}
+#lesson .emlesson-art .emlesson-dim text {font-size:24px}
+#lesson .emlesson-art .emlesson-question {font-size:43px; fill:var(--berry)}
+#lesson .emlesson-art text.emlesson-note {fill:var(--berry); font-size:26px}
+#lesson .emlesson-nav[hidden] {display:none}
+#lesson .emlesson-nav {grid-area:nav; align-self:start; margin-top:26px; display:flex; justify-content:space-between; align-items:stretch; gap:8px; width:min(100%,420px)}
+#lesson .emlesson-nav button {
+  appearance:none; text-align:left; background:none; color:#526456; margin:0; padding:9px 0 6px; border:0; border-top:2px solid #d5c9ad;
+  border-radius:0; font:600 15px/1.45 system-ui,sans-serif; cursor:pointer; flex:1; min-height:48px; min-width:0; box-shadow:none;
+}
+#lesson .emlesson-nav button span {display:block; font:600 11px/1.6 ui-monospace,monospace; color:#69705a; letter-spacing:.08em}
+#lesson .emlesson-nav button[aria-pressed=true],#lesson .emlesson-nav button:hover {border-color:var(--orange); color:var(--berry)}
+#lesson .emlesson-nav button[aria-pressed=true] span {color:var(--orange)}
+#lesson .emlesson-nav button:focus-visible {outline:3px solid var(--pine); outline-offset:4px}
+#lesson .emlesson-live {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; margin:0; padding:0}
+#lesson.is-scrub {height:calc(var(--lesson-pin) + var(--lesson-travel))}
+#lesson.is-scrub .emlesson-pin {position:sticky; top:var(--lesson-top); min-height:var(--lesson-pin); padding:16px 0}
+@media(max-width:830px){
+  #lesson .emlesson-sheet {width:min(89%,550px); grid-template-columns:minmax(0,1fr); grid-template-areas:"chapter" "copy" "picture" "nav"}
+  #lesson h2 {font-size:clamp(31px,7.6vw,45px); max-width:none; margin:.34em 0 .45em; text-wrap:pretty}
+  #lesson .emlesson-equation {font-size:clamp(24px,6.4vw,32px); margin-bottom:.35em}
+  #lesson .emlesson-steps {font-size:16px; line-height:1.46; max-width:none}
+  #lesson .emlesson-art {max-width:410px; width:min(100%,48svh)}
+  #lesson .emlesson-nav {margin-top:18px; width:100%; gap:6px}
+  #lesson .emlesson-nav button {font-size:14px}
+  #lesson .emlesson-picture figcaption {font-size:11px}
+  #lesson .emlesson-chapter {font-size:10px}
+}
+@media(max-height:740px) and (max-width:830px) {
+  #lesson .emlesson-art {width:min(95%,43svh)}
+  #lesson .emlesson-nav {margin-top:10px}
+}
+@media (prefers-reduced-motion:reduce) {
+  #lesson * {animation:none!important; transition:none!important}
+}
+@media print {
+  #lesson.emlesson {height:auto; break-inside:avoid}
+  #lesson.is-scrub .emlesson-pin {position:static; min-height:auto}
+  #lesson .emlesson-nav {display:none}
+}
