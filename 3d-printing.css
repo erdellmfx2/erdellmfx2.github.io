@@ -1,0 +1,33 @@
+/* Maker's journal: scoped to the 3D printing feature. */
+.print-jump{display:inline-flex;align-items:center;gap:.6rem;margin:1.15rem 0 0;padding:.65rem 1rem;border:1px solid var(--gold);border-radius:2rem;background:var(--paper);font-weight:750;color:var(--pine);text-decoration:none;min-height:44px}
+.print-jump:hover{background:var(--paper-deep);text-decoration:underline}
+.print-workshop{grid-column:1/-1;padding:clamp(1rem,4vw,2.5rem);scroll-margin-top:1rem;min-width:0;border-top:4px solid var(--forest)!important}
+.print-workshop-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem 2rem;flex-wrap:wrap;padding-bottom:1rem;border-bottom:1px solid var(--rules);margin-bottom:clamp(1.1rem,3vw,2rem)}
+.print-kicker,.print-edition,.print-state,.print-job-specs span{font-size:.72rem;line-height:1.4;font-weight:750;text-transform:uppercase;letter-spacing:.1em}
+.print-kicker{color:var(--garnet)}
+.print-workshop-head h3{font:400 clamp(2.2rem,5vw,3.8rem)/1 var(--display);letter-spacing:-.045em;color:var(--pine);margin:.35rem 0 0}
+.print-edition{color:var(--muted);margin-bottom:.25rem}
+.print-project{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:center;gap:clamp(1.3rem,4vw,3rem)}
+.print-photo{margin:0;min-width:0;max-width:560px}
+.print-photo a{display:block;border:1px solid var(--rules);padding:.5rem;background:var(--paper-deep);border-radius:.6rem;box-shadow:var(--shadow-card)}
+.print-photo img{display:block;width:100%;height:auto;max-width:100%;border-radius:.3rem}
+.print-photo figcaption{display:flex;align-items:baseline;gap:.55rem;font-size:.78rem;color:var(--muted);margin:.7rem 0}
+.print-photo figcaption span{border-bottom:2px solid var(--orange);font-size:.72rem;font-weight:800;color:var(--garnet)}
+.print-project-content{min-width:0}
+.print-state{display:inline-flex;align-items:center;gap:.45rem;color:var(--forest)}
+.print-state span{width:.55rem;height:.55rem;border-radius:50%;background:var(--forest)}
+.print-project-content h4{font:400 clamp(2rem,4vw,3rem)/1.08 var(--display);letter-spacing:-.035em;color:var(--pine);margin:.75rem 0 1rem}
+.print-project-content h4 em{display:block;color:var(--garnet);font-weight:400}
+.print-project-content p{margin:0 0 1.2rem;color:var(--muted);line-height:1.65}
+.print-job-specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1rem;border-top:1px solid var(--rules);border-bottom:1px solid var(--rules);margin:1.2rem 0;padding:.8rem 0}
+.print-job-specs div{display:flex;flex-direction:column;gap:.25rem;padding:.55rem 0}
+.print-job-specs span{color:var(--garnet);font-size:.67rem}
+.print-job-specs strong{font-size:.9rem;color:var(--pine)}
+.print-palette{display:flex;flex-wrap:wrap;align-items:center;gap:.38rem;margin:.8rem 0 1.25rem;color:var(--muted);font-size:.78rem}
+.print-palette i{width:1rem;height:1rem;border:1px solid #202f2860;border-radius:50%;background:#242524;display:block}
+.print-palette i:nth-child(2){background:#65795c}.print-palette i:nth-child(3){background:#ffdf29}.print-palette i:nth-child(4){background:#ee7624}
+.print-palette span{margin-left:.3rem}
+.print-project-content .print-note{font:italic 1.04rem/1.5 var(--display);color:var(--pine)}
+.print-view{display:inline-flex;min-height:44px;align-items:center;gap:.6rem;color:var(--garnet);font-size:.86rem;font-weight:750;text-underline-offset:.25em}
+@media(max-width:760px){.print-project{grid-template-columns:1fr}.print-photo{max-width:min(100%,480px);margin-inline:auto}.print-workshop-head{align-items:flex-start}.print-project-content h4 em{display:inline}}
+@media(max-width:420px){.print-workshop{padding:1rem}.print-job-specs{grid-template-columns:1fr}}
